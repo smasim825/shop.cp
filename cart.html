@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="title" content="E-School">
+    <meta name="description" content="E-School">
+    <meta name="keywords" content="blog, article, education">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="1 days">
+    <meta name="author" content="Sayed Mohammed Asim">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Page | Ecommerce Website</title>
+    <!-- font links -->
+    <script src="https://kit.fontawesome.com/d0ebc07316.js" crossorigin="anonymous"></script>
+    <!-- css links -->
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/media.css">
+</head>
+
+<body>
+   <div class="promo-banner">
+        <div class="banner-content">
+
+            <p>Sign up and get 20% off to your first order. <a href="#">Sign Up Now</a></p>
+        </div>
+        <button class="close-banner" onclick="removePromobar(this)">✕</button>
+    </div>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="left">
+                <i class="fa-solid fa-bars menu-hamburger" onclick="toggleMenu()"></i>
+                <h1 class="logo">SHOP.CO</h1>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <div class="sidebar-logo">
+                    <h1 class="logo">SHOP.CO</h1>
+                </div>
+                <li><div class="dropdown">
+  <button class="btn btn-secondary dropdown-toggle " type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Shop
+  </button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="product_details_page.html">T-shirt</a></li>
+    <li><a class="dropdown-item" href="#">Pant</a></li>
+    <li><a class="dropdown-item" href="#">Bagpacks</a></li>
+  </ul>
+</div></li>
+                <li><a href="#">On Sale</a></li>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Brands</a></li>
+            </ul>
+            <div id="overlay" onclick="toggleMenu()"></div>
+            <div class="search-container" id="searchBar">
+                <span class="search-icon"></span>
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-gray-400"></i>
+                <input type="text" placeholder="Search for products...">
+            </div>
+
+            <div class="nav-icons">
+                <i class="fa-solid fa-magnifying-glass mobile-search-icon" id="mobileSearchIcon"
+                    onclick="toggleSearch()"></i>
+                <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                <i class="fa-regular fa-circle-user"></i>
+            </div>
+        </div>
+    </nav>
+    <div class="br-container">
+    <div class="column-align-center">
+        <div class="paty-way">
+        <ul class="path">
+            <li><a href="#">Home</a></li>
+            <li>Cart</li>
+        </ul>
+    </div>
+        <div class="txt-2">
+            <h3>YOUR CART</h3>
+        </div>
+    </div>
+    </div> 
+    <section class="cart">
+        <div class="cart-container">
+            <div class="cart-layout-grid">
+                <div class="container-box left-box">
+                    <div class="product-item">
+                        <div class="product-content">
+                            <div class="product-img">
+                                <img src="images/graphic_tshirt.png" alt="product">
+                            </div>
+                            <div class="product-details">
+                                <div class="details-top">
+                                    <h3>Gradient Graphic T-shirt</h3>
+                                    <button class="delete-btn" onclick="removeProduct(this)"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                                <p>Size: <span>Large</span></p>
+                                <p>Color: <span>White</span></p>
+                                <div class="details-bottom">
+                                    <span clss="current-price">$145</span>
+                                    <div class="qty-selector">
+                                        <button type="button" onclick="this.nextElementSibling.stepDown()"><i
+                                                class="fa-solid fa-minus"></i></button>
+                                        <input type="number" id="qty-input" value="1" min="1" max="99" readonly>
+                                        <button type="button" onclick="this.previousElementSibling.stepUp()"><i
+                                                class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                    </div>
+                    <div class="product-item">
+                        <div class="product-content">
+                            <div class="product-img">
+                                <img src="images/jeans.png" alt="product">
+                            </div>
+                            <div class="product-details">
+                                <div class="details-top">
+                                    <h3>Gradient Graphic T-shirt</h3>
+                                    <button class="delete-btn" onclick="removeProduct(this)"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                                <p>Size: <span>Large</span></p>
+                                <p>Color: <span>White</span></p>
+                                <div class="details-bottom">
+                                    <span clss="current-price">$145</span>
+                                    <div class="qty-selector">
+                                        <button type="button" onclick="this.nextElementSibling.stepDown()"><i
+                                                class="fa-solid fa-minus"></i></button>
+                                        <input type="number" id="qty-input" value="1" min="1" max="99" readonly>
+                                        <button type="button" onclick="this.previousElementSibling.stepUp()"><i
+                                                class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="divider">
+                    </div>
+                    <div class="product-item">
+                        <div class="product-content">
+                            <div class="product-img">
+                                <img src="images/checked_shirt.png" alt="product">
+                            </div>
+                            <div class="product-details">
+                                <div class="details-top">
+                                    <h3>Gradient Graphic T-shirt</h3>
+                                    <button class="delete-btn" onclick="removeProduct(this)"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                                <p>Size: <span>Large</span></p>
+                                <p>Color: <span>White</span></p>
+                                <div class="details-bottom">
+                                    <span clss="current-price">$145</span>
+                                    <div class="qty-selector">
+                                        <button type="button" onclick="this.nextElementSibling.stepDown()"><i
+                                                class="fa-solid fa-minus"></i></button>
+                                        <input type="number" id="qty-input" value="1" min="1" max="99" readonly>
+                                        <button type="button" onclick="this.previousElementSibling.stepUp()"><i
+                                                class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-box right-box">
+                    <h3>Order Summary</h3>
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong>$565</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Discount (-20%)</span>
+                        <strong class="discount-text">-$113</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Delivery Fee</span>
+                        <strong>$15</strong>
+                    </div>
+                    <hr class="summary-divider">
+                    <div class="summary-line">
+                        <span>Total</span>
+                        <strong>$467</strong>
+                    </div>
+                    <div class="promo-section">
+                        <div class="promo-input-wrapper">
+                            <i class="fa-solid fa-tag"></i>
+                            <input type="text" placeholder="Add promo code">
+                        </div>
+                        <button class="apply-btn">Apply</button>
+                    </div>
+                    <button class="checkout-btn">
+                        Go to Checkout <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="footer-row newsletter-box ">
+           <div class="col-12 col-md-7 text-start text-md-start mb-4 mb-md-0">
+                <h2 class="newsletter-title">STAY UPTO DATE ABOUT OUR LATEST OFFERS</h2>
+            </div>
+            <div class="col-12 col-md-5">
+                <div class="newsletter-form">
+                    <div class="row">
+                        <div class="input-wrapper">
+                            <span class="email-icon">✉</span>
+                            <input type="email" placeholder="Enter your email address">
+                        </div>
+                    </div>
+                    <div class="nav-inner-row">
+                        <button class="subscribe-btn">Subscribe to Newsletter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-links-section">
+            <div class="footer-row">
+                <div class="col-lg-3 col-12">
+                    <h1 class="footer-logo">SHOP.CO</h1>
+                    <p class="brand-desc">We have clothes that suits your
+                        style and which you're proud to wear. From women to men.</p>
+                    <div class="social-icons">
+                        <a href="URL_TO_TWITTER" target="_blank" class="icon"><i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a href="URL_TO_FACEBOOK" target="_blank" class="icon icon-dark"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="URL_TO_INSTAGRAM" target="_blank" class="icon"><i class="fab fa-instagram"></i></a>
+                        <a href="URL_TO_GITHUB" target="_blank" class="icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-9 col-12">
+                    <div class="row">
+                        <div class="col-lg-3 col-6">
+                            <ul>
+                                <li>
+                                    <h3>COMPANY</h3>
+                                </li>
+                                <li><a href="#">About</a></li>
+                                <li><a href="#">Features</a></li>
+                                <li><a href="#">Works</a></li>
+                                <li><a href="#">Career</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <ul>
+                                <li>
+                                    <h3>HELP</h3>
+                                </li>
+                                <li><a href="#">Customer Support</a></li>
+                                <li><a href="#">Delivery Details</a></li>
+                                <li><a href="#">Terms & Conditions</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <ul>
+                                <li>
+                                    <h3>FAQ</h3>
+                                </li>
+                                <li><a href="#">Account</a></li>
+                                <li><a href="#">Manage Deliveries</a></li>
+                                <li><a href="#">Orders</a></li>
+                                <li><a href="#">Payments</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <ul>
+                                <li>
+                                    <h3>RESOURCES</h3>
+                                </li>
+                                <li><a href="#">Free eBooks</a></li>
+                                <li><a href="#">Development Tutorial</a></li>
+                                <li><a href="#">How to - Blog</a></li>
+                                <li><a href="#">Youtube Playlist</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="row footer-row align-items-center">
+                <div class="col-12 col-md-3 text-center text-md-start mb-0"><p>Shop.co © 2000-2023, All Rights Reserved</p></div>
+            <div class="col-md-6 d-none d-md-block"></div>
+            <div class="col-12 col-md-3 text-center text-md-end mt-3 mt-md-0">
+                    <div class="payment-icons">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Visa_2021.svg" alt="Visa">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Apple_Pay_logo.svg" alt="Apple Pay">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Pay_Logo_%282020%29.svg"
+                        alt="Google Pay">
+                </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- js links ------------------------------------->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

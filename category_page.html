@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="title" content="E-School">
+    <meta name="description" content="E-School">
+    <meta name="keywords" content="blog, article, education">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="1 days">
+    <meta name="author" content="Sayed Mohammed Asim">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Page | Ecommerce Website</title>
+    <!-- font links -->
+    <script src="https://kit.fontawesome.com/d0ebc07316.js" crossorigin="anonymous"></script>
+    <!-- css links -->
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/media.css">
+</head>
+
+<body>
+    <div class="promo-banner">
+        <div class="banner-content">
+
+            <p>Sign up and get 20% off to your first order. <a href="#">Sign Up Now</a></p>
+        </div>
+        <button class="close-banner" onclick="removePromobar(this)">✕</button>
+    </div>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="left">
+                <i class="fa-solid fa-bars menu-hamburger" onclick="toggleMenu()"></i>
+                <h1 class="logo">SHOP.CO</h1>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <div class="sidebar-logo">
+                    <h1 class="logo">SHOP.CO</h1>
+                </div>
+                <li>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Shop
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="product_details_page.html">T-shirt</a></li>
+                            <li><a class="dropdown-item" href="#">Pant</a></li>
+                            <li><a class="dropdown-item" href="#">Bagpacks</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="#">On Sale</a></li>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Brands</a></li>
+            </ul>
+            <div id="overlay" onclick="toggleMenu()"></div>
+            <div class="search-container" id="searchBar">
+                <span class="search-icon"></span>
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-gray-400"></i>
+                <input type="text" placeholder="Search for products...">
+            </div>
+
+            <div class="nav-icons">
+                <i class="fa-solid fa-magnifying-glass mobile-search-icon" id="mobileSearchIcon"
+                    onclick="toggleSearch()"></i>
+                <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                <i class="fa-regular fa-circle-user"></i>
+            </div>
+        </div>
+    </nav>
+    <section class="filer-section">
+        <div class="br-container">
+            <ul class="path">
+                <li><a href="#">Home</a></li>
+                <li>Casual</li>
+            </ul>
+        </div>
+        <div class="filer-container">
+            <aside class="sidebar">
+                <div class="top">
+                    <h2>Filters</h2>
+                    <button class="filter-btn btn"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+                </div>
+                <hr>
+                <ul class="category-list">
+                    <li>T-shirts <span>></span></li>
+                    <li>Shorts <span>></span></li>
+                    <li>Shirts <span>></span></li>
+                    <li>Hoodie <span>></span></li>
+                    <li>Jeans <span>></span></li>
+                </ul>
+                <div class="filter-group">
+                    <div class="top">
+                        <h2>Price</h2>
+                        <button class="filter-btn btn"><i class="fa-solid fa-arrow-up"></i></button>
+                    </div>
+                    <div class="range-container">
+                        <div class="slider-track"></div>
+                        <input type="range" min="0" max="500" value="50" id="slider-1" oninput="slideOne()">
+                        <input type="range" min="0" max="500" value="200" id="slider-2" oninput="slideTwo()">
+                    </div>
+                    <div class="values">
+                        $<span id="range1">50</span> - $<span id="range2">200</span>
+                    </div>
+                </div>
+                <script>let sliderOne = document.getElementById("slider-1");
+                    let sliderTwo = document.getElementById("slider-2");
+                    let displayValOne = document.getElementById("range1");
+                    let displayValTwo = document.getElementById("range2");
+                    let minGap = 10;
+
+                    function slideOne() {
+                        if (parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap) {
+                            sliderOne.value = parseInt(sliderTwo.value) - minGap;
+                        }
+                        displayValOne.textContent = sliderOne.value;
+                    }
+
+                    function slideTwo() {
+                        if (parseInt(sliderTwo.value) - parseInt(sliderOne.value) <= minGap) {
+                            sliderTwo.value = parseInt(sliderOne.value) + minGap;
+                        }
+                        displayValTwo.textContent = sliderTwo.value;
+                    }</script>
+                <hr>
+                <div class="color-options">
+                    <div class="top">
+                        <h2>Colors</h2>
+                        <button class="filter-btn btn"><i class="fa-solid fa-arrow-up"></i></button>
+                    </div>
+                    <div class="color-dot active dot-1" style="background-color: green;" onclick="selectColor(this)">
+                    </div>
+                    <div class="color-dot dot-2" style="background-color:red;" onclick="selectColor(this)"></div>
+                    <div class="color-dot dot-3" style="background-color: yellow;" onclick="selectColor(this)"></div>
+                    <div class="color-dot dot-3" style="background-color: orange;" onclick="selectColor(this)"></div>
+                    <div class="color-dot dot-3" style="background-color: cyan;" onclick="selectColor(this)"></div>
+                    <div class="color-dot dot-1" style="background-color: white;" onclick="selectColor(this)"></div>
+                    <div class="color-dot dot-2" style="background-color: purple;" onclick="selectColor(this)"></div>
+                    <div class="color-dot dot-3" style="background-color: blue;" onclick="selectColor(this)"></div>
+                    <div class="color-dot dot-3" style="background-color: black;" onclick="selectColor(this)"></div>
+                    <div class="color-dot dot-3" style="background-color: pink;" onclick="selectColor(this)"></div>
+                </div>
+                <hr>
+                <div class="size-more-options">
+                    <div class="top">
+                        <h2>Size</h2>
+                        <button class="filter-btn btn"><i class="fa-solid fa-arrow-up"></i></button>
+                    </div>
+                    <div class="allsz">
+                        <button class="size-btn btn" onclick="selectSize(this)">XX-Small</button>
+                        <button class="size-btn btn" onclick="selectSize(this)">X-Small</button>
+                        <button class="size-btn btn active" onclick="selectSize(this)">Small</button>
+                        <button class="size-btn btn" onclick="selectSize(this)">Medium</button>
+                        <button class="size-btn btn" onclick="selectSize(this)">Large</button>
+                        <button class="size-btn btn" onclick="selectSize(this)">X-Large</button>
+                        <button class="size-btn btn" onclick="selectSize(this)">XX_Large</button>
+                        <button class="size-btn btn" onclick="selectSize(this)">3X-Large</button>
+                        <button class="size-btn btn" onclick="selectSize(this)">4X-Large</button>
+                    </div>
+                </div>
+                <hr>
+                <div class="top">
+                    <h2>Dress Style</h2>
+                    <button class="filter-btn btn"><i class="fa-solid fa-arrow-up"></i></button>
+                </div>
+                <ul class="category-list">
+                    <li>T-shirts <span>></span></li>
+                    <li>Shorts <span>></span></li>
+                    <li>Shirts <span>></span></li>
+                    <li>Hoodie <span>></span></li>
+                    <li>Jeans <span>></span></li>
+                </ul>
+                <button class="apply-btn">Apply Filter</button>
+            </aside>
+            <main class="content">
+                <header class="content-header">
+                    <h1>Casual</h1>
+                    <p>Showing 1-10 of 100 Products <p class="rmv">| Sort by: <b>Most Popular</b></p><button class="filter-btn btn"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button></p>
+                </header>
+                <div class="product-grid">
+                    <div class="row justify-content-center">
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/black_shirt.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>T-Shirt with Tape Details</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price"><span class="current-price">$240</span></div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/jeans.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>Skinny Fit Jeans</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price">
+                                <span class="current-price">$240</span>
+                                <span class="old-price">$260</span>
+                                <span class="discount-badge">-20%</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/checked_shirt.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>Checked Shirt</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price"><span class="current-price">$180</span></div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/black_shirt.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>T-Shirt with Tape Details</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price"><span class="current-price">$240</span></div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/jeans.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>Skinny Fit Jeans</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price">
+                                <span class="current-price">$240</span>
+                                <span class="old-price">$260</span>
+                                <span class="discount-badge">-20%</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/checked_shirt.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>Checked Shirt</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price"><span class="current-price">$180</span></div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/black_shirt.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>T-Shirt with Tape Details</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price"><span class="current-price">$240</span></div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/jeans.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>Skinny Fit Jeans</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price">
+                                <span class="current-price">$240</span>
+                                <span class="old-price">$260</span>
+                                <span class="discount-badge">-20%</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/checked_shirt.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>Checked Shirt</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price"><span class="current-price">$180</span></div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/black_shirt.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>T-Shirt with Tape Details</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price"><span class="current-price">$240</span></div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/jeans.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>Skinny Fit Jeans</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price">
+                                <span class="current-price">$240</span>
+                                <span class="old-price">$260</span>
+                                <span class="discount-badge">-20%</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6 col-lg-4">
+                            <a href="#"><img src="images/checked_shirt.png" class="img-fluid"></a></li>
+                            <div class="text">
+                                <h4>Checked Shirt</h4>
+                            </div>
+                            <div class="rating">
+                                <div class="stars">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half"></i>
+                                </div>
+                                <div class="txt-rat">
+                                    <span>4.5/5</span>
+                                </div>
+                            </div>
+                            <div class="price"><span class="current-price">$180</span></div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="pg">
+                <div class="pages">
+                <button class="pag-btn prev-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+
+                <ul class="page-numbers">
+                    <li class="page-num active rmv-pg">1</li>
+                    <li class="page-num rmv-pg">2</li>
+                    <li class="page-num rmv-pg">3</li>
+                    <li class="page-num dots">...</li>
+                    <li class="page-num rmv-pg">8</li>
+                    <li class="page-num rmv-pg">9</li>
+                    <li class="page-num rmv-pg">10</li>
+                </ul>
+
+                <button class="pag-btn next-btn">
+                    Next <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            </main>
+            
+        </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="footer-row newsletter-box ">
+            <div class="col-12 col-md-7 text-start text-md-start mb-4 mb-md-0">
+                <h2 class="newsletter-title">STAY UPTO DATE ABOUT OUR LATEST OFFERS</h2>
+            </div>
+            <div class="col-12 col-md-5">
+                <div class="newsletter-form">
+                    <div class="row">
+                        <div class="input-wrapper">
+                            <span class="email-icon">✉</span>
+                            <input type="email" placeholder="Enter your email address">
+                        </div>
+                    </div>
+                    <div class="nav-inner-row">
+                        <button class="subscribe-btn">Subscribe to Newsletter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-links-section">
+            <div class="footer-row">
+                <div class="col-lg-3 col-12">
+                    <h1 class="footer-logo">SHOP.CO</h1>
+                    <p class="brand-desc">We have clothes that suits your
+                        style and which you're proud to wear. From women to men.</p>
+                    <div class="social-icons">
+                        <a href="URL_TO_TWITTER" target="_blank" class="icon"><i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a href="URL_TO_FACEBOOK" target="_blank" class="icon icon-dark"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="URL_TO_INSTAGRAM" target="_blank" class="icon"><i class="fab fa-instagram"></i></a>
+                        <a href="URL_TO_GITHUB" target="_blank" class="icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-9 col-12">
+                    <div class="row">
+                        <div class="col-lg-3 col-6">
+                            <ul>
+                                <li>
+                                    <h3>COMPANY</h3>
+                                </li>
+                                <li><a href="#">About</a></li>
+                                <li><a href="#">Features</a></li>
+                                <li><a href="#">Works</a></li>
+                                <li><a href="#">Career</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <ul>
+                                <li>
+                                    <h3>HELP</h3>
+                                </li>
+                                <li><a href="#">Customer Support</a></li>
+                                <li><a href="#">Delivery Details</a></li>
+                                <li><a href="#">Terms & Conditions</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <ul>
+                                <li>
+                                    <h3>FAQ</h3>
+                                </li>
+                                <li><a href="#">Account</a></li>
+                                <li><a href="#">Manage Deliveries</a></li>
+                                <li><a href="#">Orders</a></li>
+                                <li><a href="#">Payments</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <ul>
+                                <li>
+                                    <h3>RESOURCES</h3>
+                                </li>
+                                <li><a href="#">Free eBooks</a></li>
+                                <li><a href="#">Development Tutorial</a></li>
+                                <li><a href="#">How to - Blog</a></li>
+                                <li><a href="#">Youtube Playlist</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="row footer-row align-items-center">
+                <div class="col-12 col-md-3 text-center text-md-start mb-0">
+                    <p>Shop.co © 2000-2023, All Rights Reserved</p>
+                </div>
+                <div class="col-md-6 d-none d-md-block"></div>
+                <div class="col-12 col-md-3 text-center text-md-end mt-3 mt-md-0">
+                    <div class="payment-icons">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Visa_2021.svg" alt="Visa">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                            alt="Mastercard">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Apple_Pay_logo.svg"
+                            alt="Apple Pay">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Pay_Logo_%282020%29.svg"
+                            alt="Google Pay">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- js links ------------------------------------->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
